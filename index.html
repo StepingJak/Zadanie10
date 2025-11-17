@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie 10</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
+</head>
+<body>
+<div id="divShow" style="background-color: red;width: 100%; height: 100px;">div</div>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSsJRXAkv6odzScSBbYPmSEwsgdwg8g8TsbA&s" alt="zdjęcie">
+<p>paragraf</p>
+<button id="show">Pokaż</button>
+<button id="hide">Ukryj</button>
+<button id="toggle">Toggle</button>
+<button id="slide">Slide</button>
+<div id="box" style="width: 250px; height: 250px; background-color: blueviolet;"></div>
+<div id="element" style="background-color: green;width: 200px; height: 100px;"></div>
+<button id="animation">Animacja</button>
+</body>
+<script>
+$(document).ready(function() {
+    $("#show").click(function() {
+        $("#divShow").show();
+    });
+    $("#hide").click(function() {
+        $("#divShow").hide();
+    });
+    $("#toggle").click(function(){
+        $("img").fadeToggle();
+        $("img").fadeToggle("fast");
+        $("img").fadeToggle(3000);
+    });
+    $("#slide").click(function(){
+        $("p").slideToggle();
+    })
+    $("#box").animate({ left: '250px' }, 1000); 
+    $("#animation").click(function(){
+        $("#element").css("backgroundColor", "blue")
+        $("#element").animate({
+            left: '250px',
+            opacity: '0.5',
+            height: '150px',
+            width: '150px'
+        });
+    })
+});
+
+</script>
+</html>
